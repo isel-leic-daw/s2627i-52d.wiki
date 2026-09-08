@@ -9,8 +9,8 @@
 * IPW uses SSR (Server Side Rendering)
 * LS uses CSR (Client Side Rendering)
 * CSR `=>` JavaScript + `fetch` API
-* FrontEnd with partial updates:
-  * Example appending HTML fragment to an HTML page
+  * FrontEnd with partial updates:
+    * Example appending HTML fragment to an HTML page
 * FrontEnd (1st half of semester):
   * React library and TypeScript programming language
   * Vite build tool
