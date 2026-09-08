@@ -11,10 +11,10 @@
 * CSR `=>` JavaScript + `fetch` API
 * FrontEnd with partial updates:
   * Example appending HTML fragment to an HTML page
-* BackEnd with Spring Framework (1st half of semester):
-  * Equivalent do Express in IPW but with different **approach** and tech (JVM)
-  * Spring may be used with an HTTP Server such as jetty, Tomcat, or other
-* FrontEnd (2nd half of semester):
+* FrontEnd (1st half of semester):
   * React library and TypeScript programming language
   * Vite build tool
+* BackEnd with Spring Framework (2nd half of semester):
+  * Equivalent do Express in IPW but with different **approach** and tech (JVM)
+  * Spring may be used with an HTTP Server such as jetty, Tomcat, or other
 
