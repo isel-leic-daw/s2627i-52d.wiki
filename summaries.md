@@ -27,7 +27,7 @@
   - Declarations visible in global scope
 * `<script type="module" ...` - causes the code to be treated as an **ES module**:
   - The processing of the script contents is **_deferred_**
-  - That module **may import other ES modules?? => HTTP request to that resource.
+  - That module **may import other ES modules** => HTTP request to that resource.
   - **No pollution of the shared global scope**.
 * Comparing dependency resolution on Node _vs_ Browser--HTTP server
 ***
