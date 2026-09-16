@@ -1,6 +1,8 @@
 **Lessons:**
 * _08-09-2025_ - [Lesson 01 - DAW intro and distinguish from IPW and LS](#lesson-01)
 * _09-09-2025_ - [Lesson 02 - Browser as JS host; Vite; TypeScript](#lesson-02)
+* _15-09-2025_ - [Lesson 03 - React Intro; React and ReactDom API; JSX;](#lesson-03)
+* _16-09-2025_ - [Lesson 04 - Reconciliation; React Components;](#lesson-04)
 
 ***
 
@@ -62,3 +64,42 @@
 * Generics
 * Arrays
 * See: [TypeScript for JavaScript Programmers](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html)
+
+## <a name="lesson-03">Lesson 03 - React Intro; React and ReactDom API; JSX;</a>
+
+* **GUI** development approaches: From **_Imperative_** to **_Declarative_**:
+  * Imperative e.g. AWT, Windows Forms, GWT, others
+  * Declarative e.g. React, Jetpack Compose, Flutter, others
+* **React approach**:
+  * **GUI** = **Tree**
+  * State is **Immutable**
+  * life-cycle: S1 `->` S2 `->` ...  `->` SN
+  * _f(model) => Tree_
+* Frontend Dev Environment:
+  * **Dev dependencies**: Vite, _Typecript_, _React_ and _React DOM_
+  * **HTTP server in Dev env**: `npx vite`
+* React and ReactDom API
+* **Virtual Tree != DOM Tree**
+* **JSX**:
+  * Syntax extension for JavaScript that lets you write HTML-like markup within JavaScript
+  * Like a _web template_ syntax WITHOUT the need of special control flow dialects like `#each`, `:each`, and others
+
+## <a name="lesson-04">Lesson 04 - Reconciliation; React Components;</a>
+
+* **Reconciliation**: _Virtual Tree_ `=>` _DOM Tree_
+  * "_React can decide exactly which components in the tree need re-rendering and skip over the ones that don’t._"
+* **Defining components** and creating elements using components.
+* **React Components** as _pure_ functions: 
+  * **Idempotent** – the same result for the same inputs
+  * No side effects
+  * **Does not mutate** non-local values:
+* **React Components**: 
+  * **Never call** component functions directly:
+     * `<Item key={it} label={it}></Item>` `=>` `React.createElement(Item, { key: it, ...`
+     * NOTE: `Item` != `Item()` - `Item` is NOT being invoked.
+  * **Don’t call** them as regular functions.
+  * Components should **only be used in JSX**.
+  * **React should call it**.
+* Passing properties JSX to React Component
+* Passing nested JSX like as component’s `children` prop.
+
