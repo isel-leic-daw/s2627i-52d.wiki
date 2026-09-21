@@ -2,9 +2,9 @@
 
 | Team Id | Name | Nr |
 | ------- | ---- | -- |
-| g01     |      |    |
-| g01     |      |    |
-| g01     |      |    |
+| g01     | Andreia Freitas | 52478 |
+| g01     | Bernardo Silva | 52605 |
+| g01     | Diogo Pontes | 52773 |
 | g02     |      |    |
 | g02     |      |    |
 | g02     |      |    |
