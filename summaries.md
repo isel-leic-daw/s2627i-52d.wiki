@@ -3,6 +3,7 @@
 * _09-09-2025_ - [Lesson 02 - Browser as JS host; Vite; TypeScript](#lesson-02)
 * _15-09-2025_ - [Lesson 03 - React Intro; React and ReactDom API; JSX;](#lesson-03)
 * _16-09-2025_ - [Lesson 04 - Reconciliation; React Components;](#lesson-04)
+* _22-09-2025_ - [Lesson 05 - State and React Hooks](#lesson-05)
 
 ***
 
@@ -103,3 +104,35 @@
 * Passing properties JSX to React Component
 * Passing nested JSX like as component’s `children` prop.
 
+## <a name="lesson-05">Lesson 05 - State and React Hooks</a>
+
+* "_Components need to "remember" things_"
+* **State** `=>` "_A Component's Memory_"
+* How to manage **State** in **Functional Components**?
+  - Global State?? **AVOID** **mutable** global state  
+  - Instance Fields?? **NO** Gui components through classes definition
+  - Closures?? **NO** adequate isolation
+* **DON'T DO THIS**:
+```js
+let count = 0
+function Counter({}) {
+  return (
+    <div>
+      <button onClick={() => {count++; root.render((<Counter/>))}}>
+        +
+      </button>
+  ...
+```
+* **Hooks**: special functions ONLY available while React is rendering
+* _let you “hook into” different **React features**_.
+* You “use” React features at the top of your component, similar to how you “import” modules at the top of your file.
+* E.g. `useState`, you are telling React that you want this component to **remember something**.
+* **WITHOUT a conditional order** between several uses of `useSate()`!!!!
+* Hooks rely on a **stable call order** on every **render** of the same component.
+* `useState` gives you an array containing 2 values:
+  - The state variable with the value you stored.
+  - The state setter function .
+    * `=>` trigger React to render the component again.
+* State is **ISOLATED** and **PRIVATE** 
+* **If you render the same component twice, each copy will have completely isolated state!**
+* State is **fully private** to the component declaring it.
