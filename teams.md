@@ -11,9 +11,9 @@
 | g03     | Dinis Correia | 52454 |
 | g03     | Simão Sousa | 52745 |
 | g03     | Pedro Martins | 53059 |
-| g04     |      |    |
-| g04     |      |    |
-| g04     |      |    |
+| g04     |   Tiago Estrela   |  51689  |
+| g04     | Beatriz Carvalho     | 52733    |
+| g04     |  Inês Rodrigues    | 52534   |
 | g05     | Tomás Santos | 51490 |
 | g05     | Diogo Costa | 51567 |
 | g05     | Miguel Casimiro | 51746 |
