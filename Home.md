@@ -3,3 +3,5 @@
 * [Weekly calendar](calendar)
 * [Evaluation](evaluation)
 * [Summaries](summaries)
+* [Teams](teams)
+
