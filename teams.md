@@ -20,9 +20,9 @@
 | g06     |      |    |
 | g06     |      |    |
 | g06     |      |    |
-| g07     |      |    |
-| g07     |      |    |
-| g07     |      |    |
+| g07     | Francisco Cunha | 50507 |
+| g07     | Francisco Dias | 51562 |
+| g07     | Filipe Carvalho | 51607 |
 | g08     |      |    |
 | g08     |      |    |
 | g08     |      |    |
