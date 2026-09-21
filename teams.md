@@ -8,9 +8,9 @@
 | g02     |   Vicente Castilho   |  51491  |
 | g02     |   Bernardo Charneca   |  51777  |
 | g02     |   André Galvão   |  51510  |
-| g03     |      |    |
-| g03     |      |    |
-| g03     |      |    |
+| g03     | Dinis Correia | 52454 |
+| g03     | Simão Sousa | 52745 |
+| g03     | Pedro Martins | 53059 |
 | g04     |      |    |
 | g04     |      |    |
 | g04     |      |    |
