@@ -5,9 +5,9 @@
 | g01     | Andreia Freitas | 52478 |
 | g01     | Bernardo Silva | 52605 |
 | g01     | Diogo Pontes | 52773 |
-| g02     |      |    |
-| g02     |      |    |
-| g02     |      |    |
+| g02     |   Vicente Castilho   |  51491  |
+| g02     |   Bernardo Charneca   |  51777  |
+| g02     |   André Galvão   |  51510  |
 | g03     |      |    |
 | g03     |      |    |
 | g03     |      |    |
