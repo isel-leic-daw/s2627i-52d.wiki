@@ -31,7 +31,7 @@
 | g07     | Filipe Carvalho | 51607 | X |
 | ------- | ---- | -- | |
 | g08     |   Pedro Silva   |  51703  | |
-| g08     |      |    | |
+| g08     | Rodrigo Santos | 51667 | |
 | g08     |      |    | |
 | ------- | ---- | -- | |
 | g09     |  Maurício Ventura | 50812 | |
