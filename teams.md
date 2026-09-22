@@ -22,9 +22,9 @@
 | g05     | Diogo Costa | 51567 |X |
 | g05     | Miguel Casimiro | 51746 |X |
 | ------- | ---- | -- | |
-| g06     |      |    | |
-| g06     |      |    | |
-| g06     |      |    | |
+| g06     |   Gustavo Barros   |  51861  | |
+| g06     |   Martim Pereira   |  51750  | |
+| g06     |   Francisco Évora   |  51494  | |
 | ------- | ---- | -- | |
 | g07     | Francisco Cunha | 50503 | X |
 | g07     | Francisco Dias | 51562 | X |
