@@ -37,3 +37,7 @@
 | g09     |  Maurício Ventura | 50812 | |
 | g09     |  Sanjeel Rijal    | 51588 |  | 
 | g09     |      |    | |
+| ------- | ---- | -- | |
+| g10     |  Martim Felgas  | 51838 | |
+| g10     |  Jaime Marques  | 52683 |  | 
+| g10     |  Kauã Borges    | 52790 | |
