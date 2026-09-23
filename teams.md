@@ -45,3 +45,7 @@
 | g11     |  Valentim Sukhar  | 52678 | |
 | g11     |  Tiago  |  |  | 
 | g11     |      |    | |
+| ------- | ---- | -- | |
+| g12     |  Miguel Faria | 51440 |
+| g12     |  Tiago Neto   | 52777 | 
+| g12     |  Nuno Malcato | 51068 |
