@@ -4,6 +4,7 @@
 * _15-09-2025_ - [Lesson 03 - React Intro; React and ReactDom API; JSX;](#lesson-03)
 * _16-09-2025_ - [Lesson 04 - Reconciliation; React Components;](#lesson-04)
 * _22-09-2025_ - [Lesson 05 - State and React Hooks](#lesson-05)
+* _23-09-2025_ - [Lesson 06 - Effects;](#lesson-05)
 
 ***
 
@@ -136,3 +137,36 @@ function Counter({}) {
 * State is **ISOLATED** and **PRIVATE** 
 * **If you render the same component twice, each copy will have completely isolated state!**
 * State is **fully private** to the component declaring it.
+
+## <a name="lesson-06">Lesson 06 - Effects;</a>
+
+* REMEMBER: **React Components** as _pure_ functions: 
+  * **Idempotent** – the same result for the same inputs
+  * **Does not mutate** non-local values:
+  * **No** side effects
+* **DON'T DO THIS**: Example of a recursive loop caused by **improper use of side effects**:
+```js
+function FetchAndShow({uri}: {uri: string}) {
+    const [respBody, setRespBody] = React.useState("")
+    fetch(uri) /* DON'T DO THIS!!!! */
+        .then(resp => resp.text())
+        .then(body => setRespBody(body) /* Runs after rendering is complete */ )
+    return (...)
+}
+```
+* **Infinite recursion**: _render_ `->` `FetchAndShow()` `->` `fetch` `->` _render_
+  completion  -> `fetch` completion `->` `setRespBody` `->` _render_ `->`
+  `FetchAndShow()` `->` `fetch` `->` _render_ completion  -> `fetch` completion
+  `->` `setRespBody` `->` _render_ `->` **...**
+***
+* **Effects** - Run after render.
+* `useEffect(callback, [dependency, ...])` - **schedule an effect**
+* **effect dependencies**:
+  * array of values;
+  * if present, effect will only activate if the values in the list change.
+* `useEffect(() => { ... return Cleanup Function },  [dependency, ...])`
+* **Cleanup Function**
+  * called if a component is Unmounted.
+  * called each time before the Effect runs again.
+* Some operations, such as fetch, cannot be easily canceled: 
+  * In that case, we may choose to cancel subsequent UI updates.
