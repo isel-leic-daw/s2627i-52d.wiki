@@ -43,5 +43,5 @@
 | g10     |  Kauã Borges    | 52790 | |
 | ------- | ---- | -- | |
 | g11     |  Valentim Sukhar  | 52678 | |
-| g11     |  Tiago  | 52683 |  | 
+| g11     |  Tiago  |  |  | 
 | g11     |      |    | |
