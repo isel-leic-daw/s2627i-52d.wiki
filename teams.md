@@ -49,3 +49,7 @@
 | g12     |  Miguel Faria | 51440 |
 | g12     |  Tiago Neto   | 52777 | 
 | g12     |  Nuno Malcato | 51068 |
+| ------- | ---- | -- | |
+| g13     |  Dinis Contreiras | 50496 |
+| g13     |  João Viana   | 49972 | 
+| g13     |  Tomás Ferreira | 50489 |
