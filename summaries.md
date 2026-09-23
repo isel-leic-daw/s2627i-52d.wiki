@@ -4,7 +4,7 @@
 * _15-09-2025_ - [Lesson 03 - React Intro; React and ReactDom API; JSX;](#lesson-03)
 * _16-09-2025_ - [Lesson 04 - Reconciliation; React Components;](#lesson-04)
 * _22-09-2025_ - [Lesson 05 - State and React Hooks](#lesson-05)
-* _23-09-2025_ - [Lesson 06 - Effects;](#lesson-05)
+* _23-09-2025_ - [Lesson 06 - Effects;](#lesson-06)
 
 ***
 
