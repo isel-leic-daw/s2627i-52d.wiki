@@ -53,3 +53,6 @@
 | g13     |  Dinis Contreiras | 50496 |
 | g13     |  João Viana   | 49972 | 
 | g13     |  Tomás Ferreira | 50489 |
+| ------- | ---- | -- | |
+| g14     |  Bernardo Baptista  | 52472 |
+| g14     |  Guilherme Caldeira | 52551 | 
