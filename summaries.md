@@ -5,7 +5,7 @@
 * _16-09-2025_ - [Lesson 04 - Reconciliation; React Components;](#lesson-04)
 * _22-09-2025_ - [Lesson 05 - State and React Hooks](#lesson-05)
 * _23-09-2025_ - [Lesson 06 - Effects;](#lesson-06)
-* _29-09-2025_ - [Lesson 07 - useRef; Modelling Typed State; Reducer;](#lesson-06)
+* _29-09-2025_ - [Lesson 07 - useRef; Modelling Typed State; Reducer;](#lesson-07)
 
 ***
 
