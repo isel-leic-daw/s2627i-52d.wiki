@@ -5,6 +5,7 @@
 * _16-09-2025_ - [Lesson 04 - Reconciliation; React Components;](#lesson-04)
 * _22-09-2025_ - [Lesson 05 - State and React Hooks](#lesson-05)
 * _23-09-2025_ - [Lesson 06 - Effects;](#lesson-06)
+* _29-09-2025_ - [Lesson 07 - useRef; Modelling Typed State; Reducer;](#lesson-06)
 
 ***
 
@@ -170,3 +171,39 @@ function FetchAndShow({uri}: {uri: string}) {
   * called each time before the Effect runs again.
 * Some operations, such as fetch, cannot be easily canceled: 
   * In that case, we may choose to cancel subsequent UI updates.
+
+## <a name="lesson-07">Lesson 07 - useRef; Modelling Typed State; Reducer;</a>
+
+* **`useRef`**: a React Hook that lets a component **remember a value between renders WITHOUT causing a re-render when that value changes**.
+* `useRef(initialValue)` gives you an **object**:
+  - `{ current: initialValue }`
+* You access/change the stored value through `.current`:
+  - `ref.current`
+  - `ref.current = newValue`
+* **Changing `ref.current` does NOT trigger a re-render!**
+* The ref object itself keeps the **same identity between renders**.
+* Common uses:
+  - Store information that **doesn't affect rendering**.
+  - Keep values such as IDs, timers, counters, or previous values.
+* **`useState` vs `useRef`:**
+  - `useState` → changing it **triggers a re-render**.
+  - `useRef` → changing `.current` **does NOT trigger a re-render**.
+***
+* `FetchAndShow` example with countdown.
+***
+* `const [state, dispatch]: useReducer(reduce, { <Initial State> })`
+* React Component `=>` `dispatch(<instance of Action>)`
+* Custom implementation of an equivalent useReducer:
+```ts
+function useReducer<T, A>(
+  reduce: (state: T, action: A) => T,
+  init: T
+): [T, (action: A) => void] {
+  const [current, updateState] = useState<T>(init);
+
+  function dispatch(action: A) {
+    updateState(current => reduce(current, action));
+  }
+  return [current, dispatch];
+}
+```
