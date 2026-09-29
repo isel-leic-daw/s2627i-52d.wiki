@@ -214,7 +214,8 @@ function useReducer<T, A>(
 * React Context API:
   - **Definition**:  
     1. Define the type of context `T`, e.g. `Theme`
-    1. `createContext<T>(): Context<T>`: creates a [context](https://react.dev/learn/passing-data-deeply-with-context) of `T` that components can provide or read.:
+    1. `createContext<T>(defaultValue: T): Context<T>`
+       * creates a [context](https://react.dev/learn/passing-data-deeply-with-context) of `T` that components can provide or read.:
        * e.g. `const ThemeContext: Context<Theme> = createContext<Theme>("light");`
     1. `ThemeContext`: A React component that can be used in JSX to **provide** the context value to its **descendant components**.
   - **Provider**:  
