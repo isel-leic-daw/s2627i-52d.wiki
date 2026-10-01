@@ -42,7 +42,7 @@
 | g10     |  Jaime Marques  | 52683 |  | 
 | g10     |  Kauã Borges    | 52790 | |
 | ------- | ---- | -- | |
-| g11     |  Valentim Sukhar  | 52678 | |
+| g11     |  
 | g11     |  Tiago Silva  | 52893 |  | 
 | g11     |      |    | |
 | ------- | ---- | -- | |
