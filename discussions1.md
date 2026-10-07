@@ -12,5 +12,5 @@ October 14 | 11:20 | 2
 October 14 | 11:40 | 8
 October 14 | 12:00 | 13
 October 14 | 12:20 | 6
-October 14 | 12:40 | --
+October 14 | 12:40 | 9
 October 14 | 13:00 | --
