@@ -6,7 +6,7 @@ October 13 | 9:40 | --
 October 13 | 10:00 | 7
 October 13 | 10:20 | --
 October 13 | 10:40 | 3
-October 13 | 11:00 | --
+October 13 | 11:00 | 11
 October 14 | 11:00 | 1
 October 14 | 11:20 | 2
 October 14 | 11:40 | 8
