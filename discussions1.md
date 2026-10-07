@@ -3,7 +3,7 @@ Date | Time | Group 
 October 13 | 9:00 | --
 October 13 | 9:20 | --
 October 13 | 9:40 | --
-October 13 | 10:00 | --
+October 13 | 10:00 | 7
 October 13 | 10:20 | --
 October 13 | 10:40 | --
 October 13 | 11:00 | --
