@@ -1,12 +1,18 @@
 **Lessons:**
-* _08-09-2025_ - [Lesson 01 - DAW intro and distinguish from IPW and LS](#lesson-01)
-* _09-09-2025_ - [Lesson 02 - Browser as JS host; Vite; TypeScript](#lesson-02)
-* _15-09-2025_ - [Lesson 03 - React Intro; React and ReactDom API; JSX;](#lesson-03)
-* _16-09-2025_ - [Lesson 04 - Reconciliation; React Components;](#lesson-04)
-* _22-09-2025_ - [Lesson 05 - State and React Hooks](#lesson-05)
-* _23-09-2025_ - [Lesson 06 - Effects;](#lesson-06)
-* _29-09-2025_ - [Lesson 07 - useRef; Modelling Typed State; Reducer;](#lesson-07)
-* _30-09-2025_ - [Lesson 08 - useContext](#lesson-08)
+* _08-09-2026_ - [Lesson 01 - DAW intro and distinguish from IPW and LS](#lesson-01)
+* _09-09-2026_ - [Lesson 02 - Browser as JS host; Vite; TypeScript](#lesson-02)
+* _15-09-2026_ - [Lesson 03 - React Intro; React and ReactDom API; JSX;](#lesson-03)
+* _16-09-2026_ - [Lesson 04 - Reconciliation; React Components;](#lesson-04)
+* _22-09-2026_ - [Lesson 05 - State and React Hooks](#lesson-05)
+* _23-09-2026_ - [Lesson 06 - Effects;](#lesson-06)
+* _29-09-2026_ - [Lesson 07 - useRef; Modelling Typed State; Reducer;](#lesson-07)
+* _30-09-2026_ - [Lesson 08 - useContext](#lesson-08)
+* _06-10-2026_ - Lesson 09 - Assignment 01 - Q&A and progress review
+* _07-10-2026_ - Lesson 10 - Assignment 01 - Q&A and progress review
+* _13-10-2026_ - Lesson 11 - Assignment 01 - Discussions
+* _14-10-2026_ - [Lesson 12 - Client-Side Routing; History API; React Router;](#lesson-12)
+
+
 ***
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
@@ -224,4 +230,46 @@ function useReducer<T, A>(
     - Components that are **descendants** of the `Provider` and access the context value.  
     - Use the `useContext(Context<T>): T` hook to consume the provided context value.  
 
+## <a name="lesson-12">Lesson 12 - Client-Side Routing; History API; React Router;</a>
 
+* Client-side routing: navigation between different application pages WITHOUT requiring a full page reload.
+  - Updates the browser's URL.
+  - Integrates with the browser's back and forward navigation.
+  - Enables deep linking to specific parts of the application.
+* Browser History API: provides access to the browser's session history through the global `history` object.
+  - `history.back()` / `history.forward()` / `history.go(n)` → navigate through session history.
+  - `history.pushState(state, "", url)` → adds a new history entry and updates the URL WITHOUT performing an HTTP request.
+  - `history.replaceState(state, "", url)` → replaces the current history entry.
+  - `history.state` → retrieves the state associated with the current entry.
+* `popstate` event:
+  - Fired when navigating through session history (e.g. back/forward).
+  - NOT fired by `pushState` or `replaceState`.
+* Deep linking in Single-Page Applications (SPAs):
+  - Allows direct access to application routes, e.g. `/repos/1`.
+  - The server must return `index.html` for application routes, allowing the client to render the corresponding page.
+  - Vite development server provides this behavior by default.
+* React Router: a third-party library for client-side routing in React applications.
+  - Installation: `npm install react-router`
+  - `createBrowserRouter(routes)` → creates a router from route definitions.
+  - `<RouterProvider router={router} />` → integrates the router into the React application.
+  - Routes associate URL paths with React elements or components:
+    - `element: <SomeComponent />`
+    - `Component: SomeComponent`
+* Navigation:
+  - `<a href="/path">` → performs a normal browser navigation, reloading the application.
+  - `<Link to="/path">` → performs client-side navigation WITHOUT reloading the application.
+  - Both support browser back/forward navigation.
+* Dynamic routes:
+  - `path: "/repos/:id"` → defines a route with a variable path segment.
+  - `useParams()` → retrieves route parameters, e.g. `const { id } = useParams()`.
+* Programmatic navigation:
+  - `useNavigate()` → returns a function to navigate programmatically.
+  - `navigate("/", { replace: true })` → navigates to `/`, replacing the current history entry.
+  - `useLocation()` → retrieves information about the current location, e.g. `location.pathname`.
+  - `path: "/*"` → fallback route for paths not matched by more specific routes.
+* Nested routes:
+  - `children` → defines routes nested inside a parent route.
+  - `<Outlet />` → placeholder where the matched child component is rendered.
+  - Child paths are relative to their parent, e.g. `child1` under `/main` corresponds to `/main/child1`.
+  - `<Link to="child1">` → supports relative navigation.
+  - `index: true` → defines the default child route when the parent path is matched exactly.
