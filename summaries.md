@@ -11,7 +11,7 @@
 * _07-10-2026_ - Lesson 10 - Assignment 01 - Q&A and progress review
 * _13-10-2026_ - Lesson 11 - Assignment 01 - Discussions
 * _14-10-2026_ - [Lesson 12 - Client-Side Routing; History API; React Router;](#lesson-12)
-
+* _20-10-2026_ - [Lesson 13 - Spring MVC;](#lesson-13)
 
 ***
 
@@ -273,3 +273,35 @@ function useReducer<T, A>(
   - Child paths are relative to their parent, e.g. `child1` under `/main` corresponds to `/main/child1`.
   - `<Link to="child1">` → supports relative navigation.
   - `index: true` → defines the default child route when the parent path is matched exactly.
+
+## <a name="lesson-13">Lesson 13 - Spring MVC;</a>
+
+* **HTTP Servers vs Web Frameworks**:
+  - HTTP Servers: Undertow, Tomcat, Jetty, etc.
+  - Web Frameworks: Express, http4k, Spring MVC, etc.
+* **Comparing Web Frameworks** in terms of:
+  - Execution environment and programming language.
+  - I/O model: blocking vs non-blocking.
+* **Request processing pipeline**:
+  - Intermediate processing stages for common tasks, e.g. middleware and interceptors.
+  - Route-specific request handlers.
+* **Spring MVC Controllers vs Express Routes**:
+  - Differences between Spring MVC controllers and Express route handlers.
+  - `@RestController` and `@GetMapping` annotations.
+***
+* **Development environment**:
+  - Gradle build system.
+  - Multi-module project structure.
+  - Ktlint for Kotlin code formatting and linting.
+  - [Spring Initializr](https://start.spring.io/) for project generation.
+  - Spring Web dependency (**NOT** Spring Reactive Web).
+* **Gradle project setup and build**:
+  - Review of the Gradle Wrapper.
+  - Review of `build.gradle.kts`.
+  - Analysis of project dependencies.
+  - Building the Spring project and running the generated `jar`.
+***
+* **HTTP content negotiation**:
+  - `Content-Type` response header → identifies the media type of the response body.
+  - `Accept` request header → indicates the media types accepted by the client.
+  - [Content negotiation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Content_negotiation).
