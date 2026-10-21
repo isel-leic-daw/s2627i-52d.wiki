@@ -12,6 +12,7 @@
 * _13-10-2026_ - Lesson 11 - Assignment 01 - Discussions
 * _14-10-2026_ - [Lesson 12 - Client-Side Routing; History API; React Router;](#lesson-12)
 * _20-10-2026_ - [Lesson 13 - Spring MVC;](#lesson-13)
+* _21-10-2026_ - [Lesson 14 - Spring Controller life-cycle; Dependencies; Beans; Interceptors; Servlet API;](#lesson-14)
 
 ***
 
@@ -305,3 +306,34 @@ function useReducer<T, A>(
   - `Content-Type` response header → identifies the media type of the response body.
   - `Accept` request header → indicates the media types accepted by the client.
   - [Content negotiation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Content_negotiation).
+
+## <a name="lesson-14">Lesson 14 - Spring Controller life-cycle; Dependencies; Beans; Interceptors; Servlet API;</a>
+
+* `ExampleController ` `---->` `GreetingsService ` (interface)
+* `ExampleController ` has a **dependency** of `GreetingsService` (interface):
+  * We need an instance of a class compatible with `ExampleController` to 
+  instantiate `ExampleController`
+* Spring has to resolve the **dependency**.
+* How Spring instantiates `ExampleController`?
+  * ERROR: `Parameter 0 of constructor in ExampleController required a bean of type 'ExampleController' that could not be found.`
+* Class implementing `ExampleController` must have the `@Component` annotation.
+* Classpath scanning and managed components - `@Component`
+***
+* `HandlerInterceptor` extensibility point to obtain information about the used
+  controller and handler.
+* Register the interceptor in the config class implementing `WebMvcConfigurer`
+  and use the `addInterceptors` method from this interface.
+* `setAttribute` and `getAttribute` methods from `HttpServletRequest` as a way
+  of communicating information along the pipeline.
+***
+* HTTP servlet API: `HttpServlet` and `HttpFilter`
+  * `HttpServlet`: `doGet(HttpServletRequest, HttpServletResponse)`
+  * `HttpFilter`: `doFilter(HttpServletRequest, HttpServletResponse, FilterChain)`
+* [Servlet Container](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0#what-is-a-servlet-container):
+  * implements and manages instances of `HttpServletRequest`, `HttpServletResponse`, `FilterChain`.
+  * "_contains and manages **servlets** through their lifecycle._"
+  *  e.g. Jetty, Tomcat, etc
+* Servlet and Filter Pipeline
+* E.g. running `ExampleServlet` and `ExampleFilter`on Tomcat or Jetty
+* Using an `HttpFilter` in Spring.
+
