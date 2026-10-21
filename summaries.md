@@ -336,4 +336,91 @@ function useReducer<T, A>(
 * Servlet and Filter Pipeline
 * E.g. running `ExampleServlet` and `ExampleFilter`on Tomcat or Jetty
 * Using an `HttpFilter` in Spring.
+***
+* Spring - Servlets:
+```mermaid
+classDiagram
+    direction LR
+
+    class Servlet {
+        <<interface>>
+        +init(ServletConfig)
+        +service(ServletRequest, ServletResponse)
+        +destroy()
+    }
+
+    class HttpServlet {
+        +service(HttpServletRequest, HttpServletResponse)
+        #doGet(request, response)
+        #doPost(request, response)
+    }
+
+    class FrameworkServlet {
+        <<abstract>>
+        #processRequest(request, response)
+    }
+
+    class DispatcherServlet {
+        -handlerMappings
+        -handlerAdapters
+        -handlerExceptionResolvers
+        -doDispatch(request, response)
+    }
+
+    class HandlerMapping {
+        <<interface>>
+        +getHandler(request)
+    }
+
+    class RequestMappingHandlerMapping {
+        +getHandlerInternal(request)
+    }
+
+    class HandlerExecutionChain {
+        -handler
+        -interceptors
+    }
+
+    class HandlerInterceptor {
+        <<interface>>
+        +preHandle()
+        +postHandle()
+        +afterCompletion()
+    }
+
+    class HandlerMethod {
+        -bean
+        -method
+    }
+
+    class AnnotatedController {
+        <<@Controller / @RestController>>
+        +handleRequest()
+        +otherMappedMethods()
+    }
+
+    Servlet <|.. HttpServlet
+    HttpServlet <|-- FrameworkServlet
+    FrameworkServlet <|-- DispatcherServlet
+
+    DispatcherServlet --> HandlerMapping : 1..N mappings
+    HandlerMapping <|.. RequestMappingHandlerMapping
+    RequestMappingHandlerMapping --> HandlerExecutionChain : selects handler
+    HandlerExecutionChain o-- HandlerInterceptor : 0..N interceptors
+    HandlerExecutionChain o-- HandlerMethod : selected handler
+    HandlerMethod --> AnnotatedController : references bean
+```
+***
+* `@PathVariable` - Binding path variables to arguments.
+* `@RequestParam` - Binding query string values to arguments (Nullable for optional).
+* `@RequestBody` - Binding HTTP request body in JSON to an argument.
+* [Bean Validation](https://beanvalidation.org) - "_Express validation rules in a standardized way using annotation-based constraints_"
+* Dependency => `spring-boot-starter-validation` => `@Valid` 
+* Built-in return value handling in Spring: String and JSON
+***
+* `WebMvcConfigurer` - configure Argument Resolvers and Message Converters
+  * `HandlerMethodArgumentResolver`
+  * `AbstractGenericHttpMessageConverter` => Processing the HTTP body (request and/or response).
+* _Filters_ -> `DispatcherServlet` -> _Interceptors_ -> Arg resolution | Return value handling -> _Handlers_
+* `HandlerMethod` - represents a Spring handler in a Controller instance.
 
