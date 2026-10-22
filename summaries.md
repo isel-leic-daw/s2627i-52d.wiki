@@ -315,7 +315,7 @@ function useReducer<T, A>(
   instantiate `ExampleController`
 * Spring has to resolve the **dependency**.
 * How Spring instantiates `ExampleController`?
-  * ERROR: `Parameter 0 of constructor in ExampleController required a bean of type 'ExampleController' that could not be found.`
+  * ERROR: `Parameter 0 of constructor in ExampleController required a bean of type 'GreetingsService' that could not be found.`
 * Class implementing `ExampleController` must have the `@Component` annotation.
 * Classpath scanning and managed components - `@Component`
 ***
