@@ -311,12 +311,12 @@ function useReducer<T, A>(
 
 * `ExampleController ` `---->` `GreetingsService ` (interface)
 * `ExampleController ` has a **dependency** of `GreetingsService` (interface):
-  * We need an instance of a class compatible with `ExampleController` to 
+  * We need an instance of a class compatible with `GreetingsService` to 
   instantiate `ExampleController`
 * Spring has to resolve the **dependency**.
 * How Spring instantiates `ExampleController`?
   * ERROR: `Parameter 0 of constructor in ExampleController required a bean of type 'GreetingsService' that could not be found.`
-* Class implementing `ExampleController` must have the `@Component` annotation.
+* Class implementing `GreetingsService` must have the `@Component` annotation.
 * Classpath scanning and managed components - `@Component`
 ***
 * `HandlerInterceptor` extensibility point to obtain information about the used
