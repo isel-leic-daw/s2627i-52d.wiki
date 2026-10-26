@@ -13,6 +13,7 @@
 * _14-10-2026_ - [Lesson 12 - Client-Side Routing; History API; React Router;](#lesson-12)
 * _20-10-2026_ - [Lesson 13 - Spring MVC;](#lesson-13)
 * _21-10-2026_ - [Lesson 14 - Spring Controller life-cycle; Dependencies; Beans; Interceptors; Servlet API;](#lesson-14)
+* _26-10-2026_ - [Lesson 15 - Review IoC and DI; Review Pipeline; MessageConverter;](#lesson-15)
 
 ***
 
@@ -283,6 +284,15 @@ function useReducer<T, A>(
 * **Comparing Web Frameworks** in terms of:
   - Execution environment and programming language.
   - I/O model: blocking vs non-blocking.
+
+| Architecture                | Characteristics | Examples |
+| --------------------------- | --------------- | -------- |
+| **Single-threaded** event loop  | **One thread** processes events for **many** requests. Requires non-blocking I/O. | Node.js / Express, Vert.x                      |
+| Event-driven / asynchronous | Request processing may **move between threads**. (Requests can suspend and resume without blocking a thread)  | Spring WebFlux, Ktor*                           |
+| **Thread-per-request**          | **Each request** is processed by **the same thread** throughout its lifecycle. Typically using blocking I/O. | Spring MVC, http4k Core*  |
+
+(*) - depending on backend
+***
 * **Request processing pipeline**:
   - Intermediate processing stages for common tasks, e.g. middleware and interceptors.
   - Route-specific request handlers.
@@ -414,9 +424,6 @@ classDiagram
 * `@PathVariable` - Binding path variables to arguments.
 * `@RequestParam` - Binding query string values to arguments (Nullable for optional).
 * `@RequestBody` - Binding HTTP request body in JSON to an argument.
-* [Bean Validation](https://beanvalidation.org) - "_Express validation rules in a standardized way using annotation-based constraints_"
-* Dependency => `spring-boot-starter-validation` => `@Valid` 
-* Built-in return value handling in Spring: String and JSON
 ***
 * `WebMvcConfigurer` - configure Argument Resolvers and Message Converters
   * `HandlerMethodArgumentResolver`
@@ -424,3 +431,19 @@ classDiagram
 * _Filters_ -> `DispatcherServlet` -> _Interceptors_ -> Arg resolution | Return value handling -> _Handlers_
 * `HandlerMethod` - represents a Spring handler in a Controller instance.
 
+## <a name="lesson-15">Lesson 15 - Review IoC and DI; Review Pipeline; MessageConverter</a>
+
+* Review IoC and DI;
+***
+* [Bean Validation](https://beanvalidation.org) - "_Express validation rules in
+  a standardized way using annotation-based constraints_"
+* Dependency => `spring-boot-starter-validation` => `@Valid` 
+***
+* Built-in return value handling in Spring: String and JSON
+* `AbstractGenericHttpMessageConverter<T>`:
+  * `T` - the converted object type
+***
+* Use `HttpServletRequest.setAttribute()` and `getAttribute()` to pass data
+  along the request-processing pipeline.
+* DO NOT use global static fields with auxiliary `Map` collections to associate
+  requests with data.
