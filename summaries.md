@@ -439,6 +439,20 @@ classDiagram
   a standardized way using annotation-based constraints_"
 * Dependency => `spring-boot-starter-validation` => `@Valid` 
 ***
+* **Bean** - "_an object that is instantiated, assembled, and managed by a **Spring container**_".
+* Bean Scopes:
+  * _singleton_ - (Default) a single object instance for each Spring IoC container.
+  * _prototype_ - any number of object instances.
+* E.g. `context.registerBean(MovieLister::class.java, BeanDefinitionCustomizer { it.scope = SCOPE_PROTOTYPE })`
+* JSR-330 standard annotations (Dependency Injection) and Jakarta Dependency Injection API
+* `@Named` `<=>` spring `@Component`
+* Classpath scanning and managed components:
+  * `ctx.scan("pt.isel")`
+  * `ctx.refresh()`
+* Context configuration with Profiles
+* `@Profile`- associate a Bean or configuration to a Profile
+* Profiles and active profile, e.g. `ctx.environment.setActiveProfiles("viaFile")`
+***
 * Built-in return value handling in Spring: String and JSON
 * `AbstractGenericHttpMessageConverter<T>`:
   * `T` - the converted object type
@@ -447,3 +461,4 @@ classDiagram
   along the request-processing pipeline.
 * DO NOT use global static fields with auxiliary `Map` collections to associate
   requests with data.
+  
