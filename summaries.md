@@ -13,7 +13,8 @@
 * _14-10-2026_ - [Lesson 12 - Client-Side Routing; History API; React Router;](#lesson-12)
 * _20-10-2026_ - [Lesson 13 - Spring MVC;](#lesson-13)
 * _21-10-2026_ - [Lesson 14 - Spring Controller life-cycle; Dependencies; Beans; Interceptors; Servlet API;](#lesson-14)
-* _26-10-2026_ - [Lesson 15 - Review IoC and DI; Review Pipeline; MessageConverter;](#lesson-15)
+* _27-10-2026_ - [Lesson 15 - Review IoC and DI; Review Pipeline; MessageConverter;](#lesson-15)
+* _28-10-2026_ - [Lesson 16 - Organising backend software; Authentication Pipeline](#lesson-16)
 
 ***
 
@@ -461,4 +462,40 @@ classDiagram
   along the request-processing pipeline.
 * DO NOT use global static fields with auxiliary `Map` collections to associate
   requests with data.
-  
+
+## <a name="lesson-16">Lesson 16 - Organising backend software; Authentication Pipeline;</a>
+
+* Organising Backend in multi-module project.
+* Why a **Service**?
+* **Service** `-->` **Domain** `<--` **Repository**
+* Different implementations of Repository: JDBI, JPA, other.
+* **Domain model**:
+  * **immutable**;
+  * **no side-effects**;
+  * has no **dependencies** on Service or Repository.
+* Design Approaches: Top-Down (UI-First) vs. Bottom-Up (DB/ER-First)
+***
+* Distinguish between **Unit** and **Integration** tests.
+  * Testing Web Controllers
+  * Run **Integration tests** against a real HTTP server.
+  * Use **`WebTestClient`** for a programmatic API to send HTTP requests and assert responses.
+***
+* SignUp; Login; Authentication Tokens;</a>
+* Authentication flow:
+  1. &#128100; `-- username/password -------------->` login `-->` token
+  2. &#128100; `-- Authorization: Bearer <token> -->` _validate_; _find user_; ...
+  3. &#128100; `-- Authorization: ...` ...
+* Bearer authentication scheme
+* `TokenEncoder`:
+  * takes a token and produces a _validation information_ that can be stored in the database.
+  * the token should be hard to compute from this information, but easy to validate.
+* Configurations: TTL and maximum number of tokens per user.
+* HTTP pipeline:
+  1. **`AuthenticationInterceptor`**:
+     1. Checks if the handler requires authentication.
+     2. If so, verifies the token and retrieves the associated user.
+     3. Add an `AuthenticatedUser` object to the request attributes.
+  2. **`AuthenticatedUserArgumentResolver`**
+     1. Applied to handlers with an `AuthenticatedUser` argument.
+     2. Retrieves the `AuthenticatedUser` object from the request attributes.
+
