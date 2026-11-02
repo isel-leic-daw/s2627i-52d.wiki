@@ -501,4 +501,45 @@ classDiagram
   2. **`AuthenticatedUserArgumentResolver`**
      1. Applied to handlers with an `AuthenticatedUser` argument.
      2. Retrieves the `AuthenticatedUser` object from the request attributes.
-
+***
+***
+*  Exceptions are **not** Domain Errors
+   * Designed for **exceptional and unrecoverable conditions** (e.g., I/O failure, out-of-memory, unexpected runtime faults).
+   * **Lack expressiveness** – callers cannot see potential failures in the function’s signature.
+   * **Lack compile-time guarantees** – errors are only discovered at runtime.
+   * **Lack performance** – throwing/catching involves stack unwinding and stack-trace creation.
+* `Either<L, R>` – Strongly-Typed Representation of Failure
+  * Represents a computation that can result in either a **success** (`R`) or a **failure** (`L`).
+  * **Type-safe and explicit** – the function’s signature documents all possible outcomes.
+  * **Forces the caller to handle both cases** (`error` or `value`) at compile time.
+  * **Efficient** – just a data object, no stack unwinding.
+  * **Well-suited for domain-level and validation errors** that are part of normal application flow.
+***
+* **Controller** should handle all types of `Failure` (i.e. `Either.Left`) returned by a **Service**.
+* [RFC 7807 - Problem Details for HTTP APIs](https://datatracker.ietf.org/doc/html/rfc7807)
+* Auxiliary sealed class `Problem` to manage `application/problem+json` responses.
+***
+***
+* Manage Database **connections** and **transactions**;
+* `TransactionManager` `---new-->` `Transaction` `--uses/new-->*` `Repository`
+```kotlin
+/**
+ * block > operations using the repositories provided by a Transaction, 
+ * e.g. createUser:
+ * 1. repoUsers.findByEmail(email) // return Failure if already exist
+ * 2. repoUsers.createUser(name, email, kind)
+ */
+interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
+```
+* `TransactionManager` life-cycle managed by DI/IoC container
+* `Transaction` life-cycle **out of the scope** of the DI/IoC container (managed by a `TransactionManager`).
+***
+* JDBI (Java Database Interface) - high-level library that simplifies JDBC interactions.
+* JDBI `Handle` - connection wrapper that manages database interaction and lifecycle.
+* `repository-jdbi` - `TransactionManager` on `run(block)`:
+  1. manages an `Handle` per `Transaction`;
+  2. a `Transaction` instantiates repositories with given `Handle`.
+* `repository-jdbi` folders:
+  * `/src/sql` contains `create-schema.sql`
+  * `/docker` contains docker file `Dockerfile-db-test` to build a Docker image to run Postgres.
+  * `/docker/scripts/wait-for-postgres.sh` - checks when PostgreSQL is running and ready to accept connections.
