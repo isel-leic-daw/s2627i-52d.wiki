@@ -14,7 +14,8 @@
 * _20-10-2026_ - [Lesson 13 - Spring MVC;](#lesson-13)
 * _21-10-2026_ - [Lesson 14 - Spring Controller life-cycle; Dependencies; Beans; Interceptors; Servlet API;](#lesson-14)
 * _27-10-2026_ - [Lesson 15 - Review IoC and DI; Review Pipeline; MessageConverter;](#lesson-15)
-* _28-10-2026_ - [Lesson 16 - Organising backend software; Authentication Pipeline](#lesson-16)
+* _28-10-2026_ - [Lesson 16 - Organising backend software](#lesson-16)
+* _03-11-2026_ - [Lesson 17 - Tests; Authentication Pipeline](#lesson-17)
 
 ***
 
@@ -474,7 +475,9 @@ classDiagram
   * **no side-effects**;
   * has no **dependencies** on Service or Repository.
 * Design Approaches: Top-Down (UI-First) vs. Bottom-Up (DB/ER-First)
-***
+
+## <a name="lesson-17">Lesson 17 - Tests; Authentication Pipeline;</a>
+
 * Distinguish between **Unit** and **Integration** tests.
   * Testing Web Controllers
   * Run **Integration tests** against a real HTTP server.
