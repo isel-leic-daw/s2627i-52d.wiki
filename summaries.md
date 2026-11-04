@@ -15,7 +15,8 @@
 * _21-10-2026_ - [Lesson 14 - Spring Controller life-cycle; Dependencies; Beans; Interceptors; Servlet API;](#lesson-14)
 * _27-10-2026_ - [Lesson 15 - Review IoC and DI; Review Pipeline; MessageConverter;](#lesson-15)
 * _28-10-2026_ - [Lesson 16 - Organising backend software](#lesson-16)
-* _03-11-2026_ - [Lesson 17 - Tests; Authentication Pipeline](#lesson-17)
+* _03-11-2026_ - [Lesson 17 - Tests Environment; Docker;](#lesson-17)
+* _04-11-2026_ - [Lesson 18 - Tests; Authentication Pipeline](#lesson-18)
 
 ***
 
@@ -476,7 +477,80 @@ classDiagram
   * has no **dependencies** on Service or Repository.
 * Design Approaches: Top-Down (UI-First) vs. Bottom-Up (DB/ER-First)
 
-## <a name="lesson-17">Lesson 17 - Tests; Authentication Pipeline;</a>
+## <a name="lesson-17">Lesson 17 - Tests Environment; Docker;</a>
+
+* `repository-jdbi` folders:
+  * `/src/sql` contains `create-schema.sql`
+  * `/docker` contains docker file `Dockerfile-db-test` to build a Docker image to run Postgres.
+  * `/docker/scripts/wait-for-postgres.sh` - checks when PostgreSQL is running and ready to accept connections.
+* `Dockerfile` `<---` `Image` `<---*` `Container`:
+  * **Dockerfile**: contains instructions for _building_ a Docker image.
+  * **Image**: read-only _template_ used to create containers.
+  * **Container**: _isolated_ execution environment that packages an application and its dependencies.
+* "_The same way that **processes** are created from **executable** files, **containers** are created from container **images**._"
+***
+* Make the **Gradle test** task dependent on **Docker Compose** to manage the PostgreSQL **container lifecycle**.
+* **Docker Compose** tool for running multi-container Docker applications:
+  * **Service**: Represents a single container, e.g. `db-tests`
+  * `docker compose.yml` - configuration file.
+  * `docker compose up` - start the application by creating and starting all services.
+  * `docker compose down` - stops and removes containers.
+***
+```mermaid
+flowchart LR
+    subgraph HOST["HOST MACHINE"]
+        A["Gradle<br/>dbTestsUp OR dbTestWait"]
+        B["Docker Compose<br/>docker compose up"]
+        C["Dockerfile<br/>COPY ./tests/scripts/wait-for-postgres.sh<br/>/app/wait-for-postgres.sh"]
+        A --> B --> C
+    end
+
+    subgraph DOCKER["DOCKER"]
+        D["Build Docker Image"]
+        E["Start Container<br/>db-tests"]
+        F["Execute<br/>wait-for-postgres.sh"]
+        G{"Is PostgreSQL<br/>accepting connections?"}
+        H["Wait and retry"]
+        I["PostgreSQL is READY!<br/>Continue execution"]
+
+        D --> E --> F --> G
+        G -->|No| H
+        H --> G
+        G -->|Yes| I
+    end
+
+    C --> D
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#111827
+    style B fill:#dbeafe,stroke:#2563eb,color:#111827
+    style C fill:#dbeafe,stroke:#2563eb,color:#111827
+    style D fill:#e0e7ff,stroke:#4f46e5,color:#111827
+    style E fill:#e0e7ff,stroke:#4f46e5,color:#111827
+    style F fill:#fef3c7,stroke:#d97706,color:#111827
+    style G fill:#fef3c7,stroke:#d97706,color:#111827
+    style H fill:#fee2e2,stroke:#dc2626,color:#111827
+    style I fill:#dcfce7,stroke:#16a34a,color:#111827
+```
+***
+1. Gradle executes `dbTestsUp` or `dbTestWait`.
+2. Gradle invokes `docker compose up`.
+3. Docker Compose builds the `db-tests` image using its Dockerfile.
+4. The Dockerfile copies `./tests/scripts/wait-for-postgres.sh` from the host into the image.
+5. Docker starts the `db-tests` container.
+6. The container executes `wait-for-postgres.sh`.
+7. The script actively checks PostgreSQL availability, repeatedly waiting and retrying until PostgreSQL accepts connections.
+8. Once PostgreSQL is ready, the script exits successfully.
+***
+**Possible conflicts and errors**:
+- **Line endings in `wait-for-postgres.sh`**:
+  - Be careful when opening the file in an editor (e.g. IntelliJ), as it may automatically convert line endings from **LF to CRLF**.
+  - This can cause the script to fail or become unrecognized when executed on Linux.
+- **PostgreSQL port conflict**:
+  - A PostgreSQL instance running on the host may use the same port as the container.
+  - Ensure that the PostgreSQL service on the host is stopped or disabled to avoid port conflicts.
+
+
+## <a name="lesson-18">Lesson 18 - Tests; Authentication Pipeline;</a>
 
 * Distinguish between **Unit** and **Integration** tests.
   * Testing Web Controllers
@@ -539,7 +613,3 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * `repository-jdbi` - `TransactionManager` on `run(block)`:
   1. manages an `Handle` per `Transaction`;
   2. a `Transaction` instantiates repositories with given `Handle`.
-* `repository-jdbi` folders:
-  * `/src/sql` contains `create-schema.sql`
-  * `/docker` contains docker file `Dockerfile-db-test` to build a Docker image to run Postgres.
-  * `/docker/scripts/wait-for-postgres.sh` - checks when PostgreSQL is running and ready to accept connections.
