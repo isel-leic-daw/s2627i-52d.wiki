@@ -7,7 +7,7 @@ November 17 | 10:30 |
 November 17 | 11:00 | 
 November 18 | 09:30 | 
 November 18 | 11:00 | 
-November 18 | 11:30 | 
+November 18 | 11:30 | 9
 November 18 | 12:00 | 8
 November 18 | 12:30 | 6
 November 18 | 13:00 | 4
