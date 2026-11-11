@@ -11,4 +11,4 @@ November 18 | 11:30 |
 November 18 | 12:00 | 8
 November 18 | 12:30 | 6
 November 18 | 13:00 | 4
-November 18 | 13:30 | 
+November 18 | 13:30 | 13
