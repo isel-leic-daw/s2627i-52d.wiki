@@ -2,7 +2,7 @@ Date | Time | Group 
 -- | -- | --
 November 17 | 9:00 | 5
 November 17 | 9:30  | 1
-November 17 | 10:00 |
+November 17 | 10:00 | 7
 November 17 | 10:30 | 3
 November 17 | 11:00 | 
 November 18 | 11:00 | 
