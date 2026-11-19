@@ -17,7 +17,8 @@
 * _28-10-2026_ - [Lesson 16 - Organising backend software](#lesson-16)
 * _03-11-2026_ - [Lesson 17 - Tests Environment; Docker;](#lesson-17)
 * _04-11-2026_ - [Lesson 18 - Tests; Authentication Pipeline](#lesson-18)
-
+* _10-11-2026_ - [Lesson 19 - Server-sent events](#lesson-19)
+* _11-11-2026_ - [Lesson 20 -  JavaScript EventSource API for SSE; Manage SSE at Backend;](#lesson-20)
 ***
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
@@ -613,3 +614,16 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * `repository-jdbi` - `TransactionManager` on `run(block)`:
   1. manages an `Handle` per `Transaction`;
   2. a `Transaction` instantiates repositories with given `Handle`.
+
+## <a name="lesson-20">Lesson 20 -  JavaScript EventSource API for SSE; Manage SSE at Backend;</a>
+
+
+* JavaScript `EventSource` API.
+* `new EventSource(url)` and listen to events.
+* Manage `EventSource` in React `useEffect()`
+* Auto-reconnect handled by the browser with optional `Last-Event-ID` resume.
+***
+* Agenda Web App with SSE for updated `TimeSlot` instances -  Controller and Service to manage SSE:
+<a href="http://yuml.me/preview/17d4d169">
+  <img height="300" src="http://yuml.me/17d4d169.svg">
+</a>
