@@ -19,6 +19,9 @@
 * _04-11-2026_ - [Lesson 18 - Tests; Authentication Pipeline](#lesson-18)
 * _10-11-2026_ - [Lesson 19 - Server-sent events](#lesson-19)
 * _11-11-2026_ - [Lesson 20 -  JavaScript EventSource API for SSE; Manage SSE at Backend;](#lesson-20)
+* _17-10-2026_ - Lesson 21 - Assignment 02 - Discussions
+* _18-10-2026_ - Lesson 22 - Assignment 02 - Discussions
+
 ***
 
 ## <a name="lesson-01">Lesson 01 - DAW intro and distinguish from IPW and LS</a>
