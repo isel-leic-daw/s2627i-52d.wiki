@@ -623,7 +623,7 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 * Manage `EventSource` in React `useEffect()`
 * Auto-reconnect handled by the browser with optional `Last-Event-ID` resume.
 ***
-* Agenda Web App with SSE for updated `TimeSlot` instances -  Controller and Service to manage SSE:
+* `ChatController` with SSE to broadcast messages and Service to manage SSE:
 <a href="http://yuml.me/preview/17d4d169">
   <img height="300" src="http://yuml.me/17d4d169.svg">
 </a>
