@@ -615,8 +615,15 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
   1. manages an `Handle` per `Transaction`;
   2. a `Transaction` instantiates repositories with given `Handle`.
 
-## <a name="lesson-20">Lesson 20 -  JavaScript EventSource API for SSE; Manage SSE at Backend;</a>
+## <a name="lesson-19">Lesson 19 - Server-sent events</a>
 
+* Using client established connections to send server initiated events.
+* Sending events in the context of an **unfinished** response.
+* The [**Server-sent Events** specification](https://html.spec.whatwg.org/multipage/server-sent-events.html), namely its media-type: `text/event-stream`
+* `Last-Event-ID` HTTP request header and the `EventSource` object reestablishing the connection.
+* Keep Alive ~ comment line (one starting with a `:` character)
+
+## <a name="lesson-20">Lesson 20 -  JavaScript EventSource API for SSE; Manage SSE at Backend;</a>
 
 * JavaScript `EventSource` API.
 * `new EventSource(url)` and listen to events.
