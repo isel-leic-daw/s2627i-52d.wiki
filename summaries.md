@@ -637,3 +637,34 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
 <a href="http://yuml.me/preview/17d4d169">
   <img height="300" src="http://yuml.me/17d4d169.svg">
 </a>
+
+## <a name="lesson-23">Lesson 23 - CORS;</a>
+
+* **Origin**:  combination of a _scheme_ (e.g. HTTP or HTTPS), a _hostname_, and a _port_.
+* **CORS** - [cross origin resource sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
+* A server returning `Access-Control-Allow-Origin: *` means that the resource can be accessed by any ORIGIN.
+* Using the VITE dev server to proxy requests to the HTTP API, as a way to avoid cross-origin requests.
+```js
+export default defineConfig({
+  // Server configuration for the Vite development server
+  server: {
+    // Proxy configuration - redirects API requests during development
+    // This solves CORS issues by making the frontend and backend appear to be on the same origin
+    proxy: {
+      // Any request starting with '/api' will be proxied
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
+})
+```
+***
+* Using **Cookies** for storing and transporting authentication tokens.
+* Comparison between **Cookie** usage and the `Authorization` header with explicit storage.
+* `Set-Cookie` attributes:
+  * The `httpOnly` attribute and the protection against XSS attacks.
+  * The `SameSite` attribute and the protection against CSRF attacks.
+  * The `secure` attribute.
+
