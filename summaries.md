@@ -21,7 +21,8 @@
 * _11-11-2026_ - [Lesson 20 -  JavaScript EventSource API for SSE; Manage SSE at Backend;](#lesson-20)
 * _17-11-2026_ - Lesson 21 - Assignment 02 - Discussions
 * _18-11-2026_ - Lesson 22 - Assignment 02 - Discussions
-* _23-11-2026_ - [Lesson 23 - Cookies; CORS; Reverse-Proxy; Nginx, Deployment and Load Balancing;](#lesson-23)
+* _23-11-2026_ - [Lesson 23 - Cookies; CORS;](#lesson-23)
+* _24-11-2026_ - [Lesson 24 - Reverse-Proxy; Nginx, Deployment and Load Balancing;](#lesson-24)
 
 ***
 
@@ -639,7 +640,7 @@ interface TransactionManager { fun <R> run(block: Transaction.() -> R) : R }
   <img height="300" src="http://yuml.me/17d4d169.svg">
 </a>
 
-## <a name="lesson-23">Cookies; CORS; Reverse-Proxy; Nginx, Deployment and Load Balancing;</a>
+## <a name="lesson-23">Lesson 23 - Cookies; CORS; Reverse-Proxy;</a>
 
 * **Origin**:  combination of a _scheme_ (e.g. HTTP or HTTPS), a _hostname_, and a _port_.
 * **CORS** - [cross origin resource sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
@@ -668,7 +669,9 @@ export default defineConfig({
   * The `httpOnly` attribute and the protection against XSS attacks.
   * The `SameSite` attribute and the protection against CSRF attacks.
   * The `secure` attribute.
-***
+
+## <a name="lesson-24">Lesson 24 - Nginx, Deployment and Load Balancing;</a>
+
 * Docker each container gets a unique hostname that assigns it the possibility of being identified within the Docker network.
 * Load balancing
 * Improving performance via horizontal scaling.
