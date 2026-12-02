@@ -21,8 +21,8 @@
 * _11-11-2026_ - [Lesson 20 -  JavaScript EventSource API for SSE; Manage SSE at Backend;](#lesson-20)
 * _17-11-2026_ - Lesson 21 - Assignment 02 - Discussions
 * _18-11-2026_ - Lesson 22 - Assignment 02 - Discussions
-* _23-11-2026_ - [Lesson 23 - Cookies; CORS;](#lesson-23)
-* _24-11-2026_ - [Lesson 24 - Reverse-Proxy; Nginx, Deployment and Load Balancing;](#lesson-24)
+* _24-11-2026_ - [Lesson 23 - Cookies; CORS;](#lesson-23)
+* _25-11-2026_ - [Lesson 24 - Reverse-Proxy; Nginx, Deployment and Load Balancing;](#lesson-24)
 
 ***
 
