@@ -23,6 +23,8 @@
 * _18-11-2026_ - Lesson 22 - Assignment 02 - Discussions
 * _24-11-2026_ - [Lesson 23 - Cookies; CORS;](#lesson-23)
 * _25-11-2026_ - [Lesson 24 - Reverse-Proxy; Nginx, Deployment and Load Balancing;](#lesson-24)
+* _01-12-2026_ - [Lesson 25 - PostgreSQL Pub/Sub; Multi-node SSE;](#lesson-25)
+* _02-12-2026_ - Lesson 26 - Final Project - Q&A and progress review
 
 ***
 
@@ -695,3 +697,17 @@ export default defineConfig({
 |        |     |                  |     |                  |     | :8080          |
 +--------+     +------------------+     +------------------+     +----------------+
 ```
+
+## <a name="lesson-25">Lesson 25 - PostgreSQL Pub/Sub; Multi-node SSE;</a>
+
+* Using PostgreSQL `LISTEN` and `NOTIFY` to broadcast events between backend nodes.
+* Transaction-aware notifications: delivered after `COMMIT` and discarded on `ROLLBACK`.
+* Using an `AFTER INSERT` trigger to publish a notification when a chat message is stored.
+* Notifications are ephemeral; offline subscribers do not receive past notifications.
+* Integrating PostgreSQL pub/sub with Spring SSE:
+  * `ChatController` delegates listening and sending to `ChatService`.
+  * `ChatService` stores messages through a transaction and broadcasts received events to its local SSE emitters.
+  * Each backend node keeps a dedicated PostgreSQL connection listening for notifications.
+  * A background listener forwards notifications to the service; shutdown closes the subscription.
+* Using a repository abstraction for storing chat messages and subscribing to them, keeping PostgreSQL-specific details out of the service layer.
+* Persisting messages in PostgreSQL provides globally generated event IDs across nodes.
