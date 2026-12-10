@@ -25,6 +25,8 @@
 * _25-11-2026_ - [Lesson 24 - Reverse-Proxy; Nginx, Deployment and Load Balancing;](#lesson-24)
 * _01-12-2026_ - [Lesson 25 - PostgreSQL Pub/Sub; Multi-node SSE;](#lesson-25)
 * _02-12-2026_ - Lesson 26 - Final Project - Q&A and progress review
+* _08-12-2026_ - [Lesson 27 - Protected Routes; React Forms; Playwright Tests;](#lesson-27)
+* _09-12-2026_ - Lesson 28 - Final Project - Q&A and progress review
 
 ***
 
@@ -711,3 +713,43 @@ export default defineConfig({
   * A background listener forwards notifications to the service; shutdown closes the subscription.
 * Using a repository abstraction for storing chat messages and subscribing to them, keeping PostgreSQL-specific details out of the service layer.
 * Persisting messages in PostgreSQL provides globally generated event IDs across nodes.
+
+## <a name="lesson-27">Lesson 27 - Protected Routes; React Forms; Playwright Tests;</a>
+
+* **React Router APIs** used by the application:
+  * `createBrowserRouter` defines the route hierarchy and `RouterProvider`
+    connects the router to the React application.
+  * `<Link>` provides client-side navigation; `<Outlet>` renders the matched
+    child route inside the layout.
+  * `<Navigate>` performs a redirect; 
+  * `useLocation` reads the current router location.
+* **Custom authentication and protected-route implementation**:
+  * `AuthenticationContext` and `AuthenticationProvider` - The provider stores
+    the username with React `useState` and supplies it to descendants.
+  * The custom `useAuthentication` hook uses React `useContext` to read or
+    update that state, and reports an error if used outside the provider.
+  * `RequireAuthentication` is a custom component, not a React Router component.
+    It checks the custom authentication context and uses React Router's
+    `useLocation` and `<Navigate>` to redirect unauthenticated users.
+  * The original location, including its pathname, query string, and hash, is
+    passed as navigation state so `Login` can return to it after successful
+    authentication; otherwise, `Login` redirects to `/`.
+  * `Layout`, `User`, and `Login` are also application components. Client-side
+    route protection does not replace server-side authorization.
+* **Controlled login form**:
+  * `Login` uses React's `useReducer` to model `editing`, `submitting`, and
+    `redirect` states and to manage input changes, submission, and errors.
+  * The inputs are controlled by reducer state, and the fieldset is disabled
+    during submission.
+  * On failed authentication, the username is preserved and the password is
+    cleared.
+* **Playwright end-to-end testing**:
+  * The configuration starts the Vite development server and runs the test in
+    Chromium.
+  * The test uses accessible locators such as `getByRole` and `getByLabel` to
+    exercise login and check form state and access to the protected page.
+  * Playwright assertions wait for asynchronous UI states, such as the form
+    becoming disabled and enabled again, without fixed delays.
+  * The test expects `Invalid username or password`, while `Login` renders
+    `invalid username or password`; the capitalization mismatch causes the text
+    assertion to fail.
