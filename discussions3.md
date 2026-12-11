@@ -13,5 +13,5 @@
 | December 17 (Thursday)  | 17:00–18:00 |       |
 | December 18 (Friday)    | 10:00–11:00 |       |
 | December 18 (Friday)    | 11:00–12:00 |       |
-| December 18 (Friday)    | 12:00–13:00 |       |
+| December 18 (Friday)    | 12:00–13:00 |   09  |
 
