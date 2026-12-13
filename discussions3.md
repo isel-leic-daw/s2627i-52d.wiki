@@ -3,7 +3,7 @@
 | December 15 (Tuesday)   | 9:00–10:00  |    5   |
 | December 15 (Tuesday)   | 10:00–11:00 |   06  |
 | December 16 (Wednesday) | 9:00–10:00  |       |
-| December 16 (Wednesday) | 10:00–11:00 |       |
+| December 16 (Wednesday) | 10:00–11:00 |    14   |
 | December 16 (Wednesday) | 11:00–12:00 |   01 |
 | December 16 (Wednesday) | 12:00–13:00 |   03 |
 | December 16 (Wednesday) | 14:00–15:00 |   2   |
